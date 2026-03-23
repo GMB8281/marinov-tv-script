@@ -71,6 +71,13 @@ WaydroidAuto.sh
 
 ## ⚙️ Installation
 
+### 0. Clone the repository
+
+```bash
+git clone https://gitlab.com/GMB8281/marinov-tv-script.git
+cd marinov-tv-script
+```
+
 ### 1. udev rules
 
 ```bash
@@ -81,10 +88,11 @@ sudo systemd-hwdb update
 sudo udevadm trigger --subsystem-match=input
 ```
 
-Confirm the symlink:
+Confirm the symlink points to a node with `EV_KEY`:
 
 ```bash
-ls -la /dev/input/bpr3s-remote  # should point to an eventX node with EV_KEY
+ls -la /dev/input/bpr3s-remote
+sudo evtest /dev/input/bpr3s-remote
 ```
 
 ### 2. Listener and dispatcher
@@ -110,10 +118,6 @@ cp systemd/bpr3s-remote.service ~/.config/systemd/user/
 systemctl --user daemon-reload
 systemctl --user enable --now bpr3s-remote.service
 ```
-
-### 5. logind — KEY_POWER behavior
-
-Make sure `/etc/systemd/logind.conf.d/bpr3s-power.conf` does **not** exist (or that `HandlePowerKey` is not set to `ignore`). The power button should suspend the PC via the default system behavior.
 
 ---
 
@@ -150,7 +154,6 @@ JUST_PERFECTION_SCHEMADIR="$HOME/.local/share/gnome-shell/extensions/just-perfec
 | **HOME** (Waydroid closed) | Waits 5s → launches Waydroid + configures TV and monitor |
 | **HOME** (Waydroid open) | Sends Home key to Android TV via ADB immediately |
 | **HOME × 3** within 5 seconds | Stops Waydroid → reverts monitor, TV and GNOME shell |
-| **POWER** | Suspends the PC (default system behavior) |
 | **OK** | Acts as Enter (remapped via hwdb) |
 
 ---
@@ -212,7 +215,6 @@ adb connect 192.168.240.112:5555
 ## 📝 Notes
 
 - The listener does **not** use `device.grab()` — the remote works normally inside Waydroid and other apps
-- `KEY_POWER` is handled by `systemd-logind` (standard suspend behavior)
 - Waydroid window detection uses `pgrep -f android.hardware.graphics.composer`
 - ADB reconnects automatically with retry every 2s for up to 40s after Waydroid launches
 - The 5s timer on HOME (Waydroid closed) prevents accidental triggers
