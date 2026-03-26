@@ -5,6 +5,7 @@ Full automation for the **BoxInput BPR3S Plus** remote control on **Fedora Linux
 - Automatic **monitor, Sony TV and HDMI** switching
 - Hiding the **GNOME Shell** interface for a true fullscreen experience
 - Window detection and **triple-click** gesture to close
+- Auto do not disturb and hide gnome UI when on Android TV
 
 ---
 
