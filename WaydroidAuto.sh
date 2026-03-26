@@ -80,6 +80,8 @@ hide_shell() {
         set "$JUST_PERFECTION_SCHEMA" panel false
     dconf write /org/gnome/shell/extensions/dash-to-dock/autohide true
     dconf write /org/gnome/shell/extensions/dash-to-dock/dock-fixed false
+    gsettings set org.gnome.desktop.notifications show-banners false
+    log "Notificações silenciadas."
 }
 
 restore_shell() {
@@ -88,6 +90,8 @@ restore_shell() {
         set "$JUST_PERFECTION_SCHEMA" panel true
     dconf write /org/gnome/shell/extensions/dash-to-dock/autohide false
     dconf write /org/gnome/shell/extensions/dash-to-dock/dock-fixed true
+    gsettings set org.gnome.desktop.notifications show-banners true
+    log "Notificações restauradas."
 }
 
 connect_adb() {
@@ -150,6 +154,8 @@ if pgrep -f "android.hardware.graphics.composer" > /dev/null 2>&1; then
     echo "Waydroid já está aberto, ignorando."
     exit 0
 fi
+
+sleep 5
 
 log "Iniciando script Waydroid TV..."
 
